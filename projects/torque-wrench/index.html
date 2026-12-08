@@ -86,6 +86,7 @@
     <div class="grid">
       <div class="metric"><strong>65.142 ksi</strong><span>maximum normal stress from ANSYS</span></div>
       <div class="metric"><strong>1.4211 in</strong><span>maximum total deformation from ANSYS</span></div>
+      <div class="metric"><strong>1.4209 in</strong><span>measured load-point deflection at node 6070</span></div>
       <div class="metric"><strong>62.28 ksi</strong><span>maximum nominal stress from hand calculation</span></div>
       <div class="metric"><strong>2.345 in</strong><span>hand-calculated deflection</span></div>
     </div>
@@ -113,13 +114,14 @@
 
     <figure><img src="../../result_stress.jpeg" alt="ANSYS final MP159 normal stress contour"><figcaption>Final MP159 ANSYS normal-stress contour. Maximum normal stress is 65.142 ksi and minimum normal stress is −48.644 ksi.</figcaption></figure>
     <figure><img src="../../results_deformation.png" alt="ANSYS final MP159 total deformation contour"><figcaption>Final MP159 ANSYS total-deformation contour. Maximum total deformation is 1.4211 in.</figcaption></figure>
+    <figure><img src="../../load_point_deflection.png" alt="ANSYS final MP159 load-point deflection at node 6070"><figcaption>Load-point ANSYS probe result: 1.4209 in at node 6070.</figcaption></figure>
 
     <h3>Final FEM results</h3>
     <div class="table-wrap"><table>
       <thead><tr><th>Result</th><th>Hand calculation</th><th>ANSYS FEM</th><th>Assessment</th></tr></thead>
       <tbody>
         <tr><td>Maximum normal stress</td><td>62.28 ksi</td><td>65.142 ksi</td><td>FEM is about 4.6% higher</td></tr>
-        <tr><td>Load-point deformation</td><td>2.345 in</td><td>1.4211 in</td><td>FEM is 39.4% lower</td></tr>
+        <tr><td>Load-point deformation</td><td>2.345 in</td><td>1.4209 in</td><td>FEM is 39.4% lower</td></tr>
       </tbody>
     </table></div>
 
