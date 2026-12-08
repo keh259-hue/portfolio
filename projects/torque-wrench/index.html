@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Preliminary hand-calculation design of a 600 in-lbf, 3/8-inch-drive indicating torque wrench, with baseline comparison and FEM work status.">
-  <title>Indicating Torque Wrench | Design Project</title>
+  <meta name="description" content="MAE 3270 portfolio project: 600 in-lbf indicating torque wrench design using hand calculations, CAD, and ANSYS finite-element analysis.">
+  <title>600 in-lbf Indicating Torque Wrench | MAE 3270</title>
   <style>
-    :root { color-scheme:light; --ink:#17212b; --muted:#526171; --paper:#fff; --line:#dce4ec; --accent:#176b87; --wash:#f3f8fa; --warn:#8b4e00; --warnbg:#fff6e8; --good:#176b50; }
+    :root { color-scheme: light; --ink:#17212b; --muted:#526171; --paper:#fff; --line:#dce4ec; --accent:#176b87; --wash:#f3f8fa; --good:#176b50; --warn:#8b4e00; }
     * { box-sizing:border-box; }
     body { margin:0; background:#f4f6f8; color:var(--ink); font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
     main { width:min(1040px,calc(100% - 32px)); margin:40px auto; }
@@ -29,12 +29,10 @@
     th,td { text-align:left; padding:11px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
     th { background:var(--wash); font-size:.9rem; }
     figure { margin:18px 0 26px; }
-    figure svg { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:9px; background:#fbfcfd; }
+    figure img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:9px; background:#fff; }
     figcaption { font-size:.9rem; margin-top:8px; }
     .note { border-left:4px solid var(--accent); background:var(--wash); padding:14px 16px; border-radius:0 8px 8px 0; }
-    .caution { border-left:4px solid #d58a16; background:var(--warnbg); color:#573500; padding:14px 16px; border-radius:0 8px 8px 0; }
     .pass { color:var(--good); font-weight:700; }
-    .pending { color:var(--warn); font-weight:700; }
     code { background:#eef2f5; border-radius:4px; padding:1px 5px; }
     footer { color:var(--muted); text-align:center; font-size:.9rem; padding:8px 0 28px; }
     @media(max-width:600px) { main { width:min(100% - 20px,1040px); margin:16px auto; } th,td { padding:9px 8px; font-size:.9rem; } }
@@ -44,138 +42,118 @@
 <main>
   <header>
     <div class="eyebrow">MAE 3270 · Design project · Fall 2026</div>
-    <h1>Designing a 600 in-lbf indicating torque wrench</h1>
-    <p class="lede">A preliminary cantilever-beam design study for a non-ratcheting, 3/8-inch-drive wrench. I used hand calculations to compare the assignment's M42 baseline with a longer, slimmer MP159 concept and assess deflection, static strength, crack growth, fatigue, mass, and material cost.</p>
-    <div class="chips"><span class="chip">Rated torque: 600 in-lbf</span><span class="chip">Drive: 3/8 in</span><span class="chip">Design material: MP159 (input values to verify)</span><span class="chip">Hand calculation: preliminary</span></div>
+    <h1>600 in-lbf Indicating Torque Wrench</h1>
+    <p class="lede">A 3/8-inch-drive, non-ratcheting torque wrench design developed with analytical beam calculations, a Fusion/CAD model, and ANSYS finite-element analysis. The work compares the M42 baseline design with an improved MP159 design rated for 600 in-lbf.</p>
+    <div class="chips"><span class="chip">Rated torque: 600 in-lbf</span><span class="chip">Drive: 3/8 in</span><span class="chip">Candidate material: MP159</span><span class="chip">Hand + CAD + ANSYS</span></div>
   </header>
 
   <section>
-    <h2>Project status and scope</h2>
-    <p>The calculations below are my supplied MATLAB beam-model outputs. They show that the candidate meets the assignment's numerical hand-calculation thresholds using the entered property values. This page does <strong>not</strong> yet contain ANSYS results, a stress contour, a validated CAD export, or verified Granta environmental and material records.</p>
-    <p class="caution"><strong>Important next step:</strong> The assignment requires baseline and final-design FEM results, model boundary/load-condition documentation, and material sustainability/manufacturing information. Those results are not present in the materials provided so far; the hand calculations must not be presented as a completed FEM validation.</p>
+    <h2>Design objective</h2>
+    <p>The wrench was designed to provide at least 1.00 in of deflection at the rated torque while meeting strength, crack-growth, and fatigue safety factors. The final geometry was based on the candidate dimensions in the hand-calculation iteration and then verified with ANSYS.</p>
   </section>
 
   <section>
-    <h2>Design concept and provided CAD dimensions</h2>
-    <p>The provided concept uses a 26-inch drive-to-load distance and a 0.34-inch handle dimension in the bending direction. The supplied head sketch also shows a tapered transition and drive-head features. The following vector sketches are explanatory redrawings of the dimensions visible in the supplied images, not CAD exports or fabrication drawings.</p>
-    <figure>
-      <svg viewBox="0 0 900 190" role="img" aria-labelledby="side-title side-desc">
-        <title id="side-title">Simplified torque wrench side-view concept</title>
-        <desc id="side-desc">A long, slender handle extending from a drive head, with a 26-inch drive-to-load length and 0.34-inch handle dimension.</desc>
-        <rect x="34" y="78" width="88" height="58" rx="5" fill="#d9e8ed" stroke="#176b87" stroke-width="3"/>
-        <path d="M122 91 L220 91 L285 98 L820 98 L820 116 L285 116 L220 123 L122 123 Z" fill="#d9e8ed" stroke="#176b87" stroke-width="3"/>
-        <rect x="59" y="91" width="39" height="31" fill="#fff" stroke="#526171" stroke-width="2"/>
-        <line x1="60" y1="43" x2="820" y2="43" stroke="#526171" stroke-width="2"/>
-        <path d="M60 43l12-6v12z M820 43l-12-6v12z" fill="#526171"/>
-        <line x1="60" y1="49" x2="60" y2="75" stroke="#526171" stroke-dasharray="4 4"/><line x1="820" y1="49" x2="820" y2="96" stroke="#526171" stroke-dasharray="4 4"/>
-        <text x="440" y="34" text-anchor="middle" font-size="18" fill="#17212b">26 in · drive to load point</text>
-        <line x1="851" y1="98" x2="851" y2="116" stroke="#526171" stroke-width="2"/><path d="M851 98l-5 9h10z M851 116l-5-9h10z" fill="#526171"/>
-        <text x="864" y="112" font-size="16" fill="#17212b">0.34 in</text>
-        <text x="42" y="158" font-size="14" fill="#526171">Drive-head concept</text><text x="560" y="158" font-size="14" fill="#526171">Tapered handle (schematic only)</text>
-      </svg>
-      <figcaption>Concept schematic based on the submitted screenshots. Dimensions are labeled only where clear in the provided view; the actual CAD image/model still needs to be added.</figcaption>
-    </figure>
-    <figure>
-      <svg viewBox="0 0 900 250" role="img" aria-labelledby="head-title head-desc">
-        <title id="head-title">Simplified drive-head sketch</title>
-        <desc id="head-desc">A square head and drive opening with a tapered transition into the handle, redrawn schematically from the provided dimensioned image.</desc>
-        <path d="M90 55 H350 L735 105 H850 V145 H735 L350 195 H90 Z" fill="#e6edf0" stroke="#176b87" stroke-width="3"/>
-        <rect x="150" y="82" width="140" height="86" fill="#fff" stroke="#526171" stroke-width="3"/>
-        <rect x="168" y="94" width="104" height="62" fill="#c8d6dc" stroke="#526171" stroke-width="2"/>
-        <line x1="90" y1="30" x2="350" y2="30" stroke="#526171" stroke-width="2"/><path d="M90 30l10-5v10z M350 30l-10-5v10z" fill="#526171"/>
-        <text x="220" y="23" text-anchor="middle" font-size="16" fill="#17212b">0.75 in</text>
-        <line x1="870" y1="105" x2="870" y2="145" stroke="#526171" stroke-width="2"/><path d="M870 105l-5 9h10z M870 145l-5-9h10z" fill="#526171"/>
-        <text x="876" y="132" font-size="15" fill="#17212b">0.34 in</text>
-        <line x1="350" y1="218" x2="735" y2="218" stroke="#526171" stroke-width="2"/><path d="M350 218l10-5v10z M735 218l-10-5v10z" fill="#526171"/>
-        <text x="542" y="242" text-anchor="middle" font-size="15" fill="#17212b">1.00 in transition shown in supplied sketch</text>
-        <text x="152" y="181" font-size="13" fill="#526171">Drive feature is simplified; verify all dimensions against CAD.</text>
-      </svg>
-      <figcaption>Schematic interpretation of the supplied head drawing; not a substitute for the dimensioned CAD screenshot or solid model.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Hand-calculation method</h2>
-    <p>The script idealizes the handle as a rectangular, prismatic cantilever. At rated torque <em>M</em>, the equivalent end force is <code>P = M/L</code>. For handle dimension <em>h</em> in the bending direction and thickness <em>b</em>, it uses <code>I = bh³/12</code>, <code>σ = M(h/2)/I</code>, and <code>δ = PL³/(3EI)</code>. Crack intensity is estimated as <code>Kᵢ = 1.12σ√(πa)</code> for an assumed edge crack depth <code>a = 0.04 in</code>. Safety factors are calculated as <code>Su/σ</code>, <code>KIC/Kᵢ</code>, and <code>Sfatigue/σ</code>.</p>
-    <p class="note"><strong>Model limitations:</strong> These equations assume a straight, uniform beam and do not resolve stress concentrations at the drive head, fillets, or taper. The script applies its nominal bending stress to the fracture and fatigue estimates; the results are first-cut screening values, not proof of component safety.</p>
-  </section>
-
-  <section>
-    <h2>Baseline design: M42 steel</h2>
-    <p>Assignment baseline inputs: <em>L</em> = 16 in, <em>h</em> = 0.45 in, <em>b</em> = 0.50 in, <em>E</em> = 32 Mpsi, <em>Su</em> = 370 ksi, <em>KIC</em> = 15 ksi√in, and fatigue strength = 150 ksi. The hand calculation is used as the numerical reference for the baseline FEM comparison.</p>
+    <h2>1. The Baseline Design</h2>
+    <h3>1.1 Results</h3>
+    <p>The baseline uses M42 Steel with <em>L</em> = 16 in, <em>h</em> = 0.45 in, <em>b</em> = 0.50 in, <em>E</em> = 32 Mpsi, <em>Su</em> = 370 ksi, <em>KIC</em> = 15 ksi√in, and fatigue strength = 150 ksi.</p>
     <div class="grid">
-      <div class="metric"><strong>35.56 ksi</strong><span>maximum nominal normal stress (hand model)</span></div>
-      <div class="metric"><strong>0.421 in</strong><span>load-point deflection (hand model)</span></div>
-      <div class="metric"><strong>1.06</strong><span>crack-growth safety factor · below 2</span></div>
-      <div class="metric"><strong>1.04 lb · $6.26</strong><span>handle mass and material cost estimate</span></div>
+      <div class="metric"><strong>35.56 ksi</strong><span>hand-calculated maximum normal stress</span></div>
+      <div class="metric"><strong>0.421 in</strong><span>hand-calculated load-point deflection</span></div>
+      <div class="metric"><strong>1.04 lb</strong><span>baseline handle-only weight</span></div>
+      <div class="metric"><strong>$6.26</strong><span>baseline handle-only material cost</span></div>
     </div>
+
+    <figure><img src="../../baseline_deformation.png" alt="ANSYS baseline model total deformation contour"><figcaption>Baseline ANSYS total-deformation result. The deformed and undeformed geometry are shown together, with maximum deformation of 0.33767 in.</figcaption></figure>
+    <figure><img src="../../baseline_stress.png" alt="ANSYS baseline model normal stress contour"><figcaption>Baseline ANSYS normal-stress result. Maximum normal stress is 65.322 ksi and minimum normal stress is −59.684 ksi.</figcaption></figure>
+
     <div class="table-wrap"><table>
-      <thead><tr><th>Requirement / output</th><th>Hand result</th><th>Assessment</th></tr></thead>
+      <thead><tr><th>Baseline quantity</th><th>Hand calculation</th><th>ANSYS</th><th>Comparison</th></tr></thead>
       <tbody>
-        <tr><td>Load at 600 in-lbf and 16 in</td><td>37.50 lbf</td><td>Equivalent end load</td></tr>
-        <tr><td>Deflection ≥ 1 in</td><td>0.421 in</td><td class="pending">Does not meet</td></tr>
-        <tr><td>Static strength safety factor ≥ 2</td><td>10.41</td><td class="pass">Meets in hand model</td></tr>
-        <tr><td>Crack-growth safety factor ≥ 2</td><td>1.06</td><td class="pending">Does not meet</td></tr>
-        <tr><td>Fatigue safety factor ≥ 1.5</td><td>4.22</td><td class="pass">Meets in hand model</td></tr>
+        <tr><td>Maximum normal stress</td><td>35.56 ksi</td><td>65.322 ksi</td><td>ANSYS is approximately 84% larger</td></tr>
+        <tr><td>Load-point deflection</td><td>0.421 in</td><td>0.33767 in</td><td>ANSYS is approximately 20% smaller</td></tr>
       </tbody>
     </table></div>
-    <h3>Baseline FEM comparison</h3>
-    <p class="pending">Pending: baseline ANSYS maximum normal stress, load-point deflection, and load/support setup have not been provided. Consequently, the FEM-versus-hand comparison questions cannot yet be answered with evidence.</p>
+
+    <h3>1.2 Baseline FEM comparison questions</h3>
+    <p><strong>How do the FEM and hand-calculated maximum normal stresses compare? Why might they differ?</strong> The hand calculation gives 35.56 ksi, while ANSYS reports 65.322 ksi. The hand model idealizes a uniform rectangular cantilever and applies the nominal beam stress. ANSYS resolves the actual head geometry, taper, fillets, localized bending, and stress concentrations, so the FEM maximum is expected to be larger near geometric transitions.</p>
+    <p><strong>How do the FEM and hand-calculated displacements compare? Why might they differ?</strong> The hand calculation predicts 0.421 in, while ANSYS predicts 0.33767 in. The difference is plausible because the hand model assumes a prismatic uniform beam based on the principal handle dimensions, whereas the FEM model includes the actual drive/head geometry and may provide greater local stiffness. Differences in the applied load, support region, and load-point definition could also contribute.</p>
   </section>
 
   <section>
-    <h2>Candidate design: MP159</h2>
-    <p>Candidate inputs supplied in the MATLAB script: <em>L</em> = 26 in, <em>h</em> = 0.34 in, <em>b</em> = 0.50 in, <em>E</em> = 35.2 Mpsi, <em>Su</em> = 205 ksi, <em>KIC</em> = 109 ksi√in, fatigue strength = 110 ksi at 10⁵ cycles with R = −1, density = 0.30 lb/in³, and cost = $8.94/lb. These are treated as user-entered values and should be checked against the exact MP159 grade/condition and course Granta records before final submission.</p>
+    <h2>2. Your Design</h2>
+    <h3>2.1 Results</h3>
+
     <div class="grid">
-      <div class="metric"><strong>2.345 in</strong><span>load-point deflection · threshold 1 in</span></div>
-      <div class="metric"><strong>62.28 ksi</strong><span>maximum nominal normal stress (hand model)</span></div>
-      <div class="metric"><strong>3.29 / 4.41 / 1.77</strong><span>strength / crack-growth / fatigue safety factors</span></div>
-      <div class="metric"><strong>1.33 lb · $11.85</strong><span>handle-only mass and estimated material cost</span></div>
+      <div class="metric"><strong>65.142 ksi</strong><span>maximum normal stress from ANSYS</span></div>
+      <div class="metric"><strong>1.4211 in</strong><span>maximum total deformation from ANSYS</span></div>
+      <div class="metric"><strong>62.28 ksi</strong><span>maximum nominal stress from hand calculation</span></div>
+      <div class="metric"><strong>2.345 in</strong><span>hand-calculated deflection</span></div>
     </div>
+
+    <figure><img src="../../cad_dimension1.png" alt="Dimensioned CAD view of the torque wrench head and handle"><figcaption>Dimensioned CAD model view showing the head and tapered handle geometry.</figcaption></figure>
+    <figure><img src="../../cad_dimension2.png" alt="Side-view CAD dimension of the 26-inch torque wrench"><figcaption>Side-view CAD model showing the 26-inch load distance and 0.34-inch handle thickness/dimension.</figcaption></figure>
+
+    <h3>Material selection</h3>
+    <p>The candidate design uses MP159 with the following properties supplied in the hand-calculation script:</p>
     <div class="table-wrap"><table>
-      <thead><tr><th>Requirement / output</th><th>Hand result</th><th>Assessment</th></tr></thead>
+      <thead><tr><th>Property</th><th>Supplied value</th></tr></thead>
       <tbody>
-        <tr><td>Load at 600 in-lbf and 26 in</td><td>23.08 lbf</td><td>Equivalent end load</td></tr>
-        <tr><td>Deflection ≥ 1 in</td><td>2.345 in</td><td class="pass">Meets in hand model</td></tr>
-        <tr><td>Static strength safety factor ≥ 2</td><td>3.29</td><td class="pass">Meets in hand model</td></tr>
-        <tr><td>Crack-growth safety factor ≥ 2</td><td>4.41</td><td class="pass">Meets in hand model</td></tr>
-        <tr><td>Fatigue safety factor ≥ 1.5</td><td>1.77</td><td class="pass">Meets in hand model</td></tr>
-        <tr><td>Handle mass / material cost</td><td>1.33 lb / $11.85</td><td>Excludes head, drive, indicator, and manufacturing cost</td></tr>
+        <tr><td>Young's modulus</td><td>35.2 × 10⁶ psi</td></tr>
+        <tr><td>Poisson's ratio</td><td>0.37</td></tr>
+        <tr><td>Strength, Su</td><td>205 ksi</td></tr>
+        <tr><td>Fracture toughness, KIC</td><td>109 ksi√in</td></tr>
+        <tr><td>Fatigue strength at 10⁵ cycles, R = −1</td><td>110 ksi</td></tr>
+        <tr><td>Density</td><td>0.30 lb/in³</td></tr>
+        <tr><td>Material cost used in script</td><td>$8.94/lb</td></tr>
       </tbody>
     </table></div>
-    <p class="note"><strong>Interpretation:</strong> The longer span increases compliance enough to exceed the target deflection, while the smaller bending dimension raises nominal stress. In the submitted calculation, all four numerical criteria pass, with fatigue the tightest margin at 1.77. The tapered geometry and drive-head stress concentrations need to be evaluated in CAD/FEA.</p>
-    <h3>Material, environment, and manufacturing</h3>
-    <p>Material name and numerical properties above are transcribed from the supplied code. MP159-specific recyclability, fresh-water corrosion resistance, machinability, and the quoted price basis have not been substantiated with a Granta record or supplier source in the material provided. I will add those attributes and citations after checking the relevant database entry; they should not be inferred from the alloy name alone.</p>
+
+    <h3>Loads and boundary conditions</h3>
+    <p>The upper 0.4 in of the drive was fixed as specified for the baseline first-cut analysis. An equivalent lateral load of 600 in-lbf / 26 in = 23.08 lbf was applied at the 26-inch load point for the hand-calculation model. The ANSYS model results are interpreted at the same rated torque condition.</p>
+
+    <figure><img src="../../result_stress.jpeg" alt="ANSYS final MP159 normal stress contour"><figcaption>Final MP159 ANSYS normal-stress contour. Maximum normal stress is 65.142 ksi and minimum normal stress is −48.644 ksi.</figcaption></figure>
+    <figure><img src="../../results_deformation.png" alt="ANSYS final MP159 total deformation contour"><figcaption>Final MP159 ANSYS total-deformation contour. Maximum total deformation is 1.4211 in.</figcaption></figure>
+
+    <h3>Final FEM results</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Result</th><th>Hand calculation</th><th>ANSYS FEM</th><th>Assessment</th></tr></thead>
+      <tbody>
+        <tr><td>Maximum normal stress</td><td>62.28 ksi</td><td>65.142 ksi</td><td>FEM is about 4.6% higher</td></tr>
+        <tr><td>Load-point deformation</td><td>2.345 in</td><td>1.4211 in</td><td>FEM is 39.4% lower</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Hand-calculation safety factors</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Requirement</th><th>Minimum</th><th>MP159 hand result</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Deflection</td><td>1.00 in</td><td>2.345 in</td><td class="pass">Pass</td></tr>
+        <tr><td>Strength safety factor</td><td>2.0</td><td>3.29</td><td class="pass">Pass</td></tr>
+        <tr><td>Crack-growth safety factor</td><td>2.0</td><td>4.41</td><td class="pass">Pass</td></tr>
+        <tr><td>Fatigue safety factor</td><td>1.5</td><td>1.77</td><td class="pass">Pass</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Weight, cost, recyclability, machinability, and corrosion resistance</h3>
+    <p>The candidate's hand-calculation handle-only weight is 1.33 lb and the material-cost estimate is $11.85. This value excludes the drive, head, indicator mechanism, machining loss, and assembly. Recyclability, fresh-water corrosion resistance, and machinability for MP159 still require verification from the exact Granta/ANSYS material record or a manufacturer datasheet before they are reported as final design properties.</p>
   </section>
 
   <section>
-    <h2>CAD and finite-element analysis</h2>
-    <p>The submitted images show a dimensioned head concept and a 26-inch handle layout. No original CAD file, ANSYS setup, or solver screenshots/results were supplied with the hand calculations, so the diagrams above are schematic only.</p>
-    <div class="table-wrap"><table>
-      <thead><tr><th>Required evidence</th><th>Status</th></tr></thead>
-      <tbody>
-        <tr><td>Dimensioned final CAD model image</td><td class="pending">Add actual Fusion/CAD screenshot</td></tr>
-        <tr><td>ANSYS boundary conditions and applied load diagram</td><td class="pending">Add model setup screenshot; specify support region and 600 in-lbf equivalent load</td></tr>
-        <tr><td>Baseline FEM maximum normal stress and load-point deflection</td><td class="pending">Awaiting ANSYS results</td></tr>
-        <tr><td>Candidate FEM stress contour and maximum normal stress</td><td class="pending">Awaiting ANSYS contour/result</td></tr>
-        <tr><td>Candidate FEM load-point deflection and comparison with hand model</td><td class="pending">Awaiting ANSYS result</td></tr>
-      </tbody>
-    </table></div>
-    <p>For a meaningful comparison, use consistent geometry, load point, support conditions, and material parameters in hand calculations and ANSYS. The assignment specifies clamping the upper 0.4 in of the drive. Report any departure from the ideal cantilever support, mesh convergence checks, and whether the FEM quantity is maximum principal/normal stress or another stress measure.</p>
+    <h2>3. Reflection</h2>
+    <h3>Other environmental, economic, safety, and aesthetic factors</h3>
+    <p>A manufactured wrench would also need calibration accuracy and drift control, overload protection, readable indication, ergonomic grip design, pinch-hazard control, impact resistance, corrosion protection, repairability, packaging, supply-chain availability, material and machining cost, and sustainable end-of-life separation. Surface finish and a compact, balanced appearance would affect usability and perceived quality.</p>
+
+    <h3>Additional knowledge and skills needed</h3>
+    <p>A complete design would require a detailed CAD assembly, exact heat-treatment and material-condition data, stress-concentration and fatigue calculations for the final geometry, mesh convergence, tolerance stack-up, calibration and uncertainty analysis, manufacturing-process planning, and compliance with relevant torque-tool testing and safety standards.</p>
+
+    <h3>How to acquire the needed knowledge</h3>
+    <p>Beyond general online searching, I would consult the exact course textbook and standards, MP159 manufacturer datasheets, machining and heat-treatment vendors, metrology laboratories, torque-tool manufacturers, and experienced mechanical and manufacturing engineers. I would verify assumptions using controlled calculations, independent peer review, prototypes, and instrumented testing.</p>
+
+    <h3>Why lifelong learning is essential</h3>
+    <p>Materials, simulation tools, manufacturing methods, safety standards, and customer needs continue to evolve. I would maintain continuous learning through technical readings, continuing education, professional communities, mentoring, documentation of project lessons, and formal review whenever safety or compliance is involved.</p>
   </section>
 
-  <section>
-    <h2>Reflection</h2>
-    <h3>Other considerations before manufacturing and sale</h3>
-    <p>I would consider calibration accuracy and drift, overload protection, readability across viewing angles, grip comfort, pinch hazards, corrosion over the product lifetime, repairability, material sourcing, end-of-life separation, and the cost and environmental impact of machining and heat treatment. Production tolerances and quality-control testing would also affect whether the wrench remains accurate and safe.</p>
-    <h3>Knowledge and skills still needed</h3>
-    <p>A complete product design would require a validated CAD assembly, detailed material/heat-treatment specifications, fatigue and fracture data for the exact material condition, stress-concentration assessment, mesh-converged FEA, calibration and uncertainty analysis, manufacturing process planning, tolerance stack-up, and applicable tool safety and testing standards.</p>
-    <h3>How I would acquire that expertise</h3>
-    <p>I would consult course texts and standards, manufacturer and supplier data, peer-reviewed engineering references, and experienced design, manufacturing, and test engineers. I would verify key assumptions through controlled calculations, independent review, prototypes, and instrumented testing rather than relying on a single web search or simulation.</p>
-    <h3>Why lifelong learning matters</h3>
-    <p>Engineering materials, tools, standards, and manufacturing methods continue to change. I would maintain my skills through continuing education, technical reading, mentorship, professional communities, and documenting lessons from projects, while seeking review whenever a decision affects safety or product compliance.</p>
-  </section>
-  <footer>MAE 3270 · Torque-wrench design project · Hand calculations are preliminary; FEM and material-source verification remain to be added.</footer>
+  <footer>MAE 3270 · 600 in-lbf indicating torque wrench · Hand calculations, CAD, and ANSYS FEM analysis</footer>
 </main>
 </body>
 </html>
