@@ -33,9 +33,7 @@
     .cad-figure img { width:100%; }
     .diagram img { max-width:1100px; margin-inline:auto; }
     figcaption { font-size:.9rem; margin-top:8px; }
-    .note { border-left:4px solid var(--accent); background:var(--wash); padding:14px 16px; border-radius:0 8px 8px 0; }
     .pass { color:var(--good); font-weight:700; }
-    code { background:#eef2f5; border-radius:4px; padding:1px 5px; }
     footer { color:var(--muted); text-align:center; font-size:.9rem; padding:8px 0 28px; }
     @media(max-width:600px) { main { width:min(100% - 20px,1040px); margin:16px auto; } th,td { padding:9px 8px; font-size:.9rem; } }
   </style>
@@ -108,8 +106,8 @@
     </table></div>
 
     <h3>Loads and boundary conditions</h3>
-    <p>The upper 0.4 in of the drive is fixed. A lateral force of 600/26 = 23.08 lbf is applied at the 26-inch load point to produce the rated 600 in-lbf torque. This CAD-based schematic redraws the setup with the tapered handle geometry; it is not an ANSYS screenshot.</p>
-    <figure class="diagram"><img src="load-boundary-conditions.svg" alt="CAD-based schematic in top and side views, showing the upper 0.4 inches of the drive fixed and a 23.08 lbf upward lateral force at the 26-inch load point"><figcaption>CAD-based loading schematic. The upper 0.4 in of the drive is fixed, and the 23.08 lbf lateral load is applied upward at the 26 in load point.</figcaption></figure>
+    <p>The upper 0.4 in of the drive is fixed. A lateral force of 600/26 = 23.08 lbf is applied at the 26-inch load point to produce the rated 600 in-lbf torque. This CAD-based side-view diagram shows the boundary condition, force, direction, and load distance.</p>
+    <figure class="diagram"><img src="load-boundary-conditions.svg" alt="CAD side view of the tapered torque wrench showing the upper 0.4 inches fixed and a 23.08 lbf force applied upward at the 26-inch load point"><figcaption>CAD-based side view of the FEM setup. The upper 0.4 in of the drive is fixed, and the 23.08 lbf lateral force is applied at the 26 in load point.</figcaption></figure>
 
     <h3>FEM results</h3>
     <figure><img src="../../result_stress.jpeg" alt="ANSYS final MP159 normal stress contour"><figcaption>Final MP159 ANSYS normal-stress contour. Maximum normal stress is 65.142 ksi.</figcaption></figure>
@@ -156,13 +154,13 @@
   <section>
     <h2>3. Reflection</h2>
     <h3>Other environmental, economic, safety, and aesthetic factors</h3>
-    <p>If I were making this wrench for sale, I would consider its accuracy, durability, and ease of use. I would also look at its environmental impact, total cost, and appearance.</p>
+    <p>If I were making this wrench for sale, I would consider accuracy, durability, and ease of use. I would also look at environmental impact, total cost, and appearance.</p>
 
     <h3>Additional knowledge and skills needed</h3>
     <p>I would need to learn more about manufacturing tolerances, machining, material heat treatment, and calibration. I would also need to test the finished design to check that it is safe and accurate.</p>
 
     <h3>How to acquire the needed knowledge</h3>
-    <p>I would read material and manufacturing guides, check relevant standards, and talk with machinists and engineers who make torque tools. I would also build a prototype and compare its test results with my analysis.</p>
+    <p>I would read material and manufacturing guides, check relevant standards, and talk with machinists and engineers who make torque tools. I would also build a prototype and compare test results with my analysis.</p>
 
     <h3>Why lifelong learning is essential</h3>
     <p>Engineering tools, materials, and standards keep changing. Lifelong learning helps engineers keep their knowledge current and make good decisions throughout their careers.</p>

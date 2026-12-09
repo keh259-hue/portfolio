@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" role="img" aria-labelledby="title desc">
-  <title id="title">CAD-based torque wrench FEM loads and boundary conditions</title>
-  <desc id="desc">Two simplified CAD-style views of the tapered torque wrench. The upper 0.4 inches of the drive is fixed. An upward lateral force of 23.08 pounds is applied at the 26-inch load point.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">CAD side view with FEM loads and boundary conditions</title>
+  <desc id="desc">Side view of the tapered torque wrench. The upper 0.4 inches of the drive is fixed. An upward lateral force of 23.08 pounds is applied at the 26-inch load point.</desc>
   <defs>
     <marker id="forceArrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="strokeWidth">
       <path d="M0,0 L10,6 L0,12 z" fill="#b42318" />
@@ -9,45 +9,32 @@
       <path d="M0,0 L10,5 L0,10 z" fill="#176b87" />
     </marker>
   </defs>
-  <rect width="1200" height="660" fill="#fff" />
+  <rect width="1200" height="520" fill="#fff" />
   <text x="600" y="42" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#17212b">FEM LOADS AND BOUNDARY CONDITIONS</text>
-  <text x="600" y="73" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" fill="#526171">CAD-based schematic of the tapered final design</text>
+  <text x="600" y="73" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" fill="#526171">Side view of the tapered final design</text>
 
-  <!-- Top view, showing the drive and full-length handle -->
-  <text x="78" y="121" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#526171">TOP VIEW</text>
-  <rect x="90" y="150" width="88" height="88" rx="5" fill="#d9d9d9" stroke="#414141" stroke-width="3" />
-  <path d="M178 150 H1095 V238 H178 Z" fill="#666" stroke="#414141" stroke-width="3" />
-  <path d="M178 150 H278 V238 H178 Z" fill="#555" stroke="#414141" stroke-width="2" />
-  <!-- Fixed portion on the drive -->
-  <rect x="105" y="150" width="54" height="88" fill="#198754" fill-opacity=".32" stroke="#176b50" stroke-width="3" />
-  <path d="M101 146 l-14 -14 M112 146 l-14 -14 M123 146 l-14 -14 M134 146 l-14 -14 M145 146 l-14 -14" stroke="#176b50" stroke-width="3" />
-  <path d="M110 145 L110 112 L278 112" fill="none" stroke="#176b50" stroke-width="2.5" />
-  <text x="288" y="108" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#176b50">FIXED SUPPORT: UPPER 0.4 in OF DRIVE</text>
-  <line x1="1095" y1="125" x2="1095" y2="145" stroke="#b42318" stroke-width="5" marker-end="url(#forceArrow)" />
-  <text x="1077" y="111" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#b42318">23.08 lbf upward</text>
-  <text x="1095" y="261" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#17212b">Load point</text>
-  <line x1="182" y1="278" x2="1085" y2="278" stroke="#176b87" stroke-width="2.5" marker-start="url(#dimensionArrow)" marker-end="url(#dimensionArrow)" />
-  <line x1="182" y1="244" x2="182" y2="294" stroke="#176b87" stroke-width="2" />
-  <line x1="1085" y1="244" x2="1085" y2="294" stroke="#176b87" stroke-width="2" />
-  <rect x="560" y="258" width="145" height="39" rx="7" fill="#fff" />
-  <text x="632" y="285" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#176b87">26 in</text>
+  <!-- CAD side view -->
+  <path d="M90 282 Q90 269 106 269 L142 269 Q167 269 191 276 L226 286 L1095 286 L1095 322 L226 322 L191 332 Q167 339 142 339 L106 339 Q90 339 90 326 Z" fill="#d9d9d9" stroke="#414141" stroke-width="3" />
+  <rect x="105" y="285" width="47" height="36" rx="2" fill="#c7c7c7" stroke="#414141" stroke-width="2" />
+  <rect x="109" y="289" width="39" height="28" fill="#eee" stroke="#414141" stroke-width="1.5" />
 
-  <!-- Side view, echoing the CAD taper and long narrow handle -->
-  <text x="78" y="351" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#526171">SIDE VIEW</text>
-  <path d="M90 390 Q90 377 106 377 L142 377 Q167 377 191 384 L226 394 L1095 394 L1095 430 L226 430 L191 440 Q167 447 142 447 L106 447 Q90 447 90 434 Z" fill="#d9d9d9" stroke="#414141" stroke-width="3" />
-  <rect x="105" y="393" width="47" height="36" rx="2" fill="#c7c7c7" stroke="#414141" stroke-width="2" />
-  <rect x="109" y="397" width="39" height="28" fill="#eee" stroke="#414141" stroke-width="1.5" />
-  <path d="M90 390 Q90 377 106 377 L142 377 Q167 377 191 384 L226 394 L226 430 L191 440 Q167 447 142 447 L106 447 Q90 447 90 434 Z" fill="#176b50" fill-opacity=".16" stroke="#176b50" stroke-width="2.5" />
-  <path d="M90 383 l-14 -13 M97 382 l-14 -13 M104 381 l-14 -13 M111 380 l-14 -13 M118 379 l-14 -13" stroke="#176b50" stroke-width="3" />
-  <path d="M110 374 L110 337 L354 337" fill="none" stroke="#176b50" stroke-width="2.5" />
-  <text x="364" y="343" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#176b50">FIXED DRIVE REGION</text>
-  <line x1="1095" y1="493" x2="1095" y2="446" stroke="#b42318" stroke-width="6" marker-end="url(#forceArrow)" />
-  <text x="1076" y="517" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#b42318">Applied force: 23.08 lbf</text>
-  <line x1="182" y1="480" x2="1085" y2="480" stroke="#176b87" stroke-width="2.5" marker-start="url(#dimensionArrow)" marker-end="url(#dimensionArrow)" />
-  <line x1="182" y1="450" x2="182" y2="496" stroke="#176b87" stroke-width="2" />
-  <line x1="1085" y1="438" x2="1085" y2="496" stroke="#176b87" stroke-width="2" />
-  <rect x="560" y="460" width="145" height="39" rx="7" fill="#fff" />
-  <text x="632" y="487" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#176b87">26 in</text>
-  <text x="600" y="563" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#17212b">600 in-lbf / 26 in = 23.08 lbf</text>
-  <text x="600" y="592" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#526171">Green: fixed support · Red arrow: applied lateral force · Blue: load distance</text>
+  <!-- Fixed upper 0.4 inches of drive -->
+  <path d="M90 282 Q90 269 106 269 L142 269 Q167 269 191 276 L226 286 L226 322 L191 332 Q167 339 142 339 L106 339 Q90 339 90 326 Z" fill="#176b50" fill-opacity=".16" stroke="#176b50" stroke-width="2.5" />
+  <path d="M90 275 l-14 -13 M97 274 l-14 -13 M104 273 l-14 -13 M111 272 l-14 -13 M118 271 l-14 -13" stroke="#176b50" stroke-width="3" />
+  <path d="M110 266 L110 229 L354 229" fill="none" stroke="#176b50" stroke-width="2.5" />
+  <text x="364" y="235" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#176b50">FIXED SUPPORT: UPPER 0.4 in OF DRIVE</text>
+
+  <!-- Applied lateral force at load point -->
+  <line x1="1095" y1="385" x2="1095" y2="338" stroke="#b42318" stroke-width="6" marker-end="url(#forceArrow)" />
+  <text x="1076" y="409" text-anchor="end" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#b42318">Applied force: 23.08 lbf</text>
+
+  <!-- 26-inch load distance -->
+  <line x1="182" y1="372" x2="1085" y2="372" stroke="#176b87" stroke-width="2.5" marker-start="url(#dimensionArrow)" marker-end="url(#dimensionArrow)" />
+  <line x1="182" y1="342" x2="182" y2="388" stroke="#176b87" stroke-width="2" />
+  <line x1="1085" y1="330" x2="1085" y2="388" stroke="#176b87" stroke-width="2" />
+  <rect x="560" y="352" width="145" height="39" rx="7" fill="#fff" />
+  <text x="632" y="379" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#176b87">26 in</text>
+
+  <text x="600" y="455" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#17212b">600 in-lbf / 26 in = 23.08 lbf</text>
+  <text x="600" y="484" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#526171">Green: fixed support · Red arrow: applied lateral force · Blue: load distance</text>
 </svg>
