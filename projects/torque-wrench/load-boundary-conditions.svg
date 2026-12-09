@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" role="img" aria-labelledby="title desc">
+  <title id="title">Torque wrench FEM loads and boundary conditions</title>
+  <desc id="desc">Schematic of a torque wrench model, with the upper 0.4 inches of the drive fixed and a downward lateral force of 23.08 pounds applied at the 26-inch load point.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,6 L0,12 z" fill="#b42318" />
+    </marker>
+    <marker id="dimArrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto-start-reverse" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#176b87" />
+    </marker>
+  </defs>
+  <rect width="1000" height="500" fill="#ffffff" />
+  <text x="500" y="42" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#17212b">FEM LOADS AND BOUNDARY CONDITIONS</text>
+  <text x="500" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" fill="#526171">Labeled schematic, not an ANSYS screenshot</text>
+
+  <!-- Simplified wrench geometry -->
+  <path d="M140 230 L300 230 L710 247 L840 253 L840 287 L710 293 L300 310 L140 310 Z" fill="#dcecf1" stroke="#176b87" stroke-width="4" />
+  <rect x="105" y="200" width="70" height="140" rx="8" fill="#e9f0f3" stroke="#394b59" stroke-width="3" />
+  <path d="M118 201 L118 339 M132 201 L132 339 M146 201 L146 339" stroke="#617484" stroke-width="2" />
+  <text x="130" y="176" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b">Drive</text>
+
+  <!-- Fixed upper 0.4 inch of drive -->
+  <rect x="105" y="200" width="70" height="40" fill="#19734d" fill-opacity=".22" stroke="#19734d" stroke-width="3" />
+  <path d="M93 198 l-15 -12 M93 208 l-15 -12 M93 218 l-15 -12 M93 228 l-15 -12 M93 238 l-15 -12" stroke="#19734d" stroke-width="3" />
+  <path d="M105 192 H39 V125" fill="none" stroke="#19734d" stroke-width="2" />
+  <text x="40" y="102" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#176b50">FIXED SUPPORT</text>
+  <text x="40" y="124" font-family="Arial, sans-serif" font-size="16" fill="#17212b">Upper 0.4 in of drive</text>
+
+  <!-- Applied lateral force at load point -->
+  <circle cx="840" cy="270" r="8" fill="#b42318" />
+  <line x1="840" y1="135" x2="840" y2="244" stroke="#b42318" stroke-width="6" marker-end="url(#arrow)" />
+  <text x="861" y="146" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#b42318">LATERAL FORCE</text>
+  <text x="861" y="171" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#b42318">23.08 lbf</text>
+  <text x="861" y="195" font-family="Arial, sans-serif" font-size="15" fill="#526171">600 / 26 in</text>
+  <text x="840" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#17212b">Load point</text>
+
+  <!-- Load distance dimension -->
+  <line x1="180" y1="367" x2="830" y2="367" stroke="#176b87" stroke-width="2.5" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)" />
+  <line x1="180" y1="320" x2="180" y2="383" stroke="#176b87" stroke-width="2" />
+  <line x1="830" y1="303" x2="830" y2="383" stroke="#176b87" stroke-width="2" />
+  <rect x="446" y="343" width="118" height="43" rx="8" fill="#ffffff" />
+  <text x="505" y="371" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#176b87">26 in</text>
+  <text x="500" y="425" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" fill="#17212b">Equivalent load for rated torque: 600 in-lbf / 26 in = 23.08 lbf</text>
+</svg>
